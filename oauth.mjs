@@ -39,8 +39,8 @@ export async function oauth(req,env,send=fetch){
   const route=pathname.match(/^\/auth\/(github|google)\/(start|callback)$/)
   if(!route||req.method!=='GET')return json({},404)
   const [,p,step]=route
-  const fail=()=>redirect('/?login=failed',[cookie('flow','',0),cookie('ticket','',0)])
-  if(!enabled(p))return fail()
+  const fail=reason=>redirect('/?login='+reason,[cookie('flow','',0),cookie('ticket','',0)])
+  if(!enabled(p))return fail('setup')
   const [authorize,token,profile]=providers[p]
   const client_id=env[p.toUpperCase()+'_CLIENT_ID'],redirect_uri=origin+'/auth/'+p+'/callback'
   if(step==='start'){
@@ -51,22 +51,30 @@ export async function oauth(req,env,send=fetch){
     return redirect(authorize+'?'+params,[cookie('flow',[p,state,verifier].join('.'),600),cookie('ticket','',0)])
   }
   const [issuer,state,verifier]=(readCookie(req,'flow')||'').split('.')
-  if(issuer!==p||!state||state!==q.get('state')||!verifier||!q.get('code'))return fail()
+  if(issuer!==p||!state||state!==q.get('state')||!verifier)return fail('state')
+  if(!q.get('code'))return fail('cancelled')
+  let stage='token'
   try{
     const h={Accept:'application/json','User-Agent':'Prepfolio'}
-    const res=await send(token,{method:'POST',headers:h,redirect:'error',body:new URLSearchParams({
+    const res=await send(token,{method:'POST',headers:{...h,'Content-Type':'application/x-www-form-urlencoded'},redirect:'manual',body:new URLSearchParams({
       client_id,client_secret:env[p.toUpperCase()+'_CLIENT_SECRET'],grant_type:'authorization_code',
       code:q.get('code'),code_verifier:verifier,redirect_uri})})
-    if(!res.ok)return fail()
+    if(!res.ok)return fail(stage)
     const auth=await res.json()
-    if(!auth.access_token)return fail()
-    const who=await send(profile,{headers:{...h,Authorization:'Bearer '+auth.access_token},redirect:'error'})
-    if(!who.ok)return fail()
+    if(!auth.access_token){
+      if(auth.error==='incorrect_client_credentials')return fail('credentials')
+      if(auth.error==='redirect_uri_mismatch')return fail('callback')
+      if(auth.error==='bad_verification_code')return fail('code')
+      return fail(stage)
+    }
+    stage='profile'
+    const who=await send(profile,{headers:{...h,Authorization:'Bearer '+auth.access_token},redirect:'manual'})
+    if(!who.ok)return fail(stage)
     const user=await who.json()
     const id=String(p==='google'?user.sub:user.id)
-    if(!/^\d+$/.test(id))return fail()
+    if(!/^\d+$/.test(id))return fail(stage)
     const ticket=[p,id,Date.now()+90000].join('.')
     const mac=b64(await sign(env.PLAN_SECRET,'ticket:'+ticket))
     return redirect('/?login=finish',[cookie('flow','',0),cookie('ticket',ticket+'.'+mac,90)])
-  }catch{return fail()}
+  }catch{return fail(stage)}
 }
