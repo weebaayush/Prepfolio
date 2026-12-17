@@ -1,1 +1,52 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prepfolio — Career roadmap</title><link rel="stylesheet" href="style.css"></head><body><aside><div class="brand"><svg width="35" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#7145ed"/><path d="M7 24 16 9h5l-9 15m4 0 7-12 7 12h-5l-2-4-2.5 4" fill="white"/></svg>Prepfolio</div><nav></nav><footer></footer></aside><main><header><button class="mob" onclick="document.body.classList.toggle('show')" aria-label="Menu"><i data-lucide="menu"></i></button><strong id="where"></strong><span class="expand"></span><button id="syncButton" onclick="cloud()" title="Account and sync"><i data-lucide="cloud"></i><b id="syncLabel">Sign in</b></button><button onclick="settings()" aria-label="Edit plan"><i data-lucide="sliders-horizontal"></i><span>Edit plan</span></button><button class="primary" onclick="downloadBook(this)"><i data-lucide="download"></i>Export<span>workbook</span></button></header><article></article></main><dialog></dialog><div id="toast" role="status"></div><script src="icons.js"></script><script src="catalog.js"></script><script src="app.js"></script><script src="interview.js"></script><script src="export.js"></script><script src="cloud.js"></script><script>startApp()</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prepfolio — Career roadmap</title>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="v4.css">
+</head>
+<body>
+<aside>
+<div class="brand">
+<svg width="35" height="36" viewBox="0 0 36 36">
+<rect width="36" height="36" rx="11" fill="#7145ed"/>
+<path d="M7 24 16 9h5l-9 15m4 0 7-12 7 12h-5l-2-4-2.5 4" fill="white"/>
+</svg>Prepfolio</div>
+<nav></nav>
+<footer></footer>
+</aside>
+<main>
+<header>
+<button class="mob" onclick="document.body.classList.toggle('show')" aria-label="Menu">
+<i data-lucide="menu"></i>
+</button>
+<strong id="where"></strong>
+<span class="expand"></span>
+<button id="theme" aria-label="Toggle dark mode" onclick="toggleTheme()"></button>
+<button id="syncButton" onclick="cloud()" title="Account and sync">
+<i data-lucide="cloud"></i>
+<b id="syncLabel">Sign in</b></button>
+<button onclick="settings()" aria-label="Edit plan">
+<i data-lucide="sliders-horizontal"></i><span>Edit plan</span></button>
+<button class="primary" onclick="downloadBook(this)">
+<i data-lucide="download"></i>Export<span>workbook</span></button>
+</header>
+<article></article>
+</main>
+<dialog></dialog>
+<div id="toast" role="status"></div>
+<script src="icons.js"></script>
+<script src="catalog.js"></script>
+<script src="app.js"></script>
+<script src="interview.js"></script>
+<script src="export.js"></script>
+<script src="cloud.js"></script>
+<script src="activity.js"></script>
+<script src="coach.js"></script>
+<script src="session.js"></script>
+<script>launch()</script>
+</body>
+</html>

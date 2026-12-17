@@ -1,3 +1,4 @@
+import {oauth} from './oauth.mjs'
 // Only an opaque credential and encrypted data cross the network.
 const hex = bytes => Array.from(bytes,x=>x.toString(16).padStart(2,'0')).join('')
 async function accountId(token){
@@ -46,6 +47,7 @@ export async function api(request,db){
 }
 export default {
   fetch(request,env){
+    if(new URL(request.url).pathname.startsWith('/auth/'))return oauth(request,env)
     if(new URL(request.url).pathname.startsWith('/api/'))return api(request,env.DB)
     return env.ASSETS.fetch(request)
   }

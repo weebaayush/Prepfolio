@@ -3,14 +3,25 @@ Build a personal software career plan, track it on multiple devices and take it 
 
 [Deploy to Cloudflare](https://deploy.workers.cloudflare.com/?url=https://github.com/weebaayush/Prepfolio)
 
+## V4 · Start here
+
+1. Choose **AI planner** and enter a goal. Review the five proposed milestones and add any combination to the roadmap. Added tasks also appear in the weekly plan and workbook. Built-in browser AI requires a compatible browser, language and device, and may need a large initial download. The offline fallback matches your goal to a study template. Neither option uses a paid API.
+2. Choose **Activity** and enter a GitHub handle. The browser loads up to 100 recent public events directly from GitHub. The heatmap shows available push, PR, review and issue events. Missing history, private commits and older activity are not counted.
+3. Optionally enter a public repository name under that handle where you store accepted LeetCode solutions. The app checks the default branch on connect, on reopening after an hour, or hourly while the tab is active. You can also refresh manually. A file like `0001-two-sum/solution.py` matches the question bank. Filenames are estimates. The app never reads a LeetCode session or checks acceptance status. Uncheck a false match to suppress reimport. Imported solves use the import date and do not inflate study streaks.
+4. **Progress** and **Activity** show study streaks in local calendar days. A task completion, increased logged hours or a manual solve counts. Prior V3 solves have dates, but older task history cannot be reconstructed.
+5. Use the moon or sun control for theme preference. The initial theme follows your device.
+6. Sign in, select **Synced → Remember this device for 7 days** on your own device. The browser stores a non-exportable CryptoKey and bearer credential in IndexedDB for automatic login. Use **Forget this device** or **Sign out** to clear it. This is a local convenience period, not server-side credential revocation. Protect your browser profile.
+
+[Enable Google and GitHub sign-in](OAUTH.md) for this Worker. Existing V3 sync keys keep working without changes. Each social provider opens its own plan. No new D1 tables or paid services are required.
+
 ## V3 · Accounts and progress
 
 Select **Sign in → Create a synced account**, save the generated key in a password manager and confirm the upload. On another device open the same site, choose **Sign in**, and paste the key. No email service or social login is required. Anyone with the key controls the plan. There is no reset service.
 
-- Sign-in lasts until sign-out or reload. Wait for **Synced** before leaving. Load the latest version before working on a second device. Writes use revision checks. If changes conflict, save a device copy before refreshing. There is no automatic merge.
+- By default, sign-in lasts until sign-out or reload. Wait for **Synced** before leaving. Load the latest version before working on a second device. Writes use revision checks. If changes conflict, save a device copy before refreshing. There is no automatic merge.
 - Guest data stays local. Creating a cloud plan copies it once. Signing out restores your guest plan. Only use **Save a copy on this device** on a trusted device because it replaces that guest plan. Signed-in questionnaire drafts are temporary. Completed answers sync.
 - Progress shows hours remaining this week, today's focus, application follow-ups and your next task.
-- Browser Web Crypto encrypts each snapshot with AES-GCM and a fresh random IV. The server receives ciphertext and a separate derived bearer token. D1 stores a hash of the token, a revision and the ciphertext. The sync key is never intentionally stored by the app. Protect devices and clipboard contents. This is a student project without a security audit. Keep sensitive records out.
+- Browser Web Crypto encrypts each snapshot with AES-GCM and a fresh random IV. The server receives ciphertext and a separate derived bearer token. D1 stores a hash of the token, a revision and the ciphertext. The app does not persist the original private key string. Protect devices and clipboard contents. This is a student project without a security audit. Keep sensitive records out.
 
 ## Run locally for free
 
@@ -18,7 +29,7 @@ With Node 24 installed, run `node local.mjs` in this folder and visit http://loc
 
 ## Public hosting on Workers Free
 
-Use the deployment link above with a free Cloudflare account. Select Workers Free, a free workers.dev address and a D1 binding named DB. Keep the deploy command `npm run deploy` so migrations run. Leave paid upgrades off. Use a unique project and database name if prompted. A different hostname has separate browser storage. A new database has no access to old accounts.
+Use the deployment link above with a free Cloudflare account. Select Workers Free, a free workers.dev address and a D1 binding named DB. For fresh provisioned databases, use `npm run deploy` so migrations run. Existing deployments with a manually initialized plans table can continue using `npx wrangler deploy` for V4. Leave paid upgrades off. Use a unique project and database name if prompted. A different hostname has separate browser storage. A new database has no access to old accounts.
 
 For a manual setup, run `npm install`, `npx wrangler login`, then `npx wrangler d1 create prepfolio-plans`. Paste the returned database_id into the DB entry in wrangler.jsonc locally. Run `npm run deploy`. To simulate the Worker locally after installing Wrangler, use `npm run dev:worker`.
 

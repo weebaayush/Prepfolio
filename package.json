@@ -1,9 +1,9 @@
 {
   "name":"prepfolio",
-  "version":"3.0.0",
+  "version":"4.0.0",
   "private":true,
   "scripts":{
-    "test":"node test.cjs && node --disable-warning=ExperimentalWarning sync.test.mjs",
+    "test":"node test.cjs && node --disable-warning=ExperimentalWarning sync.test.mjs && node v4.test.mjs",
     "deploy":"wrangler d1 migrations apply DB --remote && wrangler deploy",
     "dev":"node local.mjs",
     "dev:worker":"wrangler d1 migrations apply DB --local && wrangler dev"

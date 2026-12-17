@@ -24,7 +24,7 @@ async function exchange(user,method,body){
   const res=await fetch('/api/plan',{method,body,cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(15000),
     headers:{'X-Plan-Token':user.token,'X-Plan-Revision':String(user.rev)}})
   if(res.status===409)throw Error('Another device changed this plan. Save a local copy before loading the latest version.')
-  if(res.status===404&&method==='GET')throw Error('No plan found. Check your key and the website address.')
+  if(res.status===404&&method==='GET')throw Object.assign(Error('No plan found. Check your key and the website address.'),{status:404})
   if(res.status===413)throw Error('Plan is too large. Keep a device copy and shorten long notes.')
   if(!res.ok||!res.headers.get('content-type')?.includes('application/json'))throw Error('Sync unavailable. Keep working on this device and try again later.')
   return res.json()
@@ -74,6 +74,8 @@ function switchPlan(next,user){
   phase=current()
   $('dialog').close()
   go('Roadmap')
+  lastCoach=null
+  autoActivity()
 }
 function cloudPanel(body){
   const d=$('dialog')
@@ -96,19 +98,20 @@ async function busy(action){
 function cloud(){
   if(!account){
     if(!window.crypto?.subtle)return cloudPanel('<p>Open Prepfolio over HTTPS or on localhost to use encrypted sync.</p>')
-    cloudPanel(`<p>Use one private key to open your plan on another device. No email or subscription needed.</p>
+    cloudPanel(`<small id="providers">Checking sign-in options…</small><p>Use one private key to open your plan on another device. No email or subscription needed.</p>
     <button class="primary" onclick="createPanel()">Create a synced account</button>
     <form id="signin"><label>Already have a sync key?<input autocomplete="off" spellcheck="false" type="password" placeholder="Paste your key" required></label>
     <button>Sign in with key</button></form>
-    <p>Your local plan stays separate. Questionnaire drafts stay in this browser. Refreshing or closing a tab signs you out.</p>`)
+    <p>Your local plan stays separate. Questionnaire drafts stay in this browser. For persistent login, choose Remember this device after signing in.</p>`)
+    providerButtons()
     $('#signin').onsubmit=e=>{
       e.preventDefault()
       const secret=e.target.querySelector('input').value.trim().toLowerCase()
       busy(async()=>loadLatest(await identity(secret)))
     }
   }else{
-    cloudPanel(`<p>Signed in · ${esc(state.name||state.role)}</p><p id="syncNote"></p>
-      <button onclick="flush()">Retry pending changes</button>
+    cloudPanel(`<p>Signed in · ${esc(account.provider||'Sync key')} · ${esc(state.name||state.role)}</p><p id="syncNote"></p>
+      <button onclick="busy(rememberDevice)">${account.remembered?"Forget this device":"Remember this device for 7 days"}</button><small>Only use on a personal device. Anyone with this browser profile can access your plan.</small><button onclick="flush()">Retry pending changes</button>
       <button onclick="refreshPlan()">Load latest version</button>
       <button onclick="copyLocal()">Save a copy on this device</button>
       <button class="primary" onclick="leave()">Sign out</button>
@@ -166,12 +169,13 @@ function leave(){
   if(sending){$('#cloudError').textContent='Please wait for saving to finish.';return}
   if(account.draft&&!confirm('Sign out and discard this unfinished questionnaire?'))return
   if(dirty&&!confirm('Sign out and discard unsynced changes?'))return
-  switchPlan(guest,null)
+  clearTimeout(delay)
+  busy(async()=>{await forgetDevice();switchPlan(guest,null)})
 }
 function deleteCloud(){
   if(!confirm('Permanently delete this cloud plan and invalidate its key? Your separate device copy will remain.'))return
   clearTimeout(delay)
-  busy(async()=>{await exchange(account,'DELETE');switchPlan(guest,null);toast('Cloud plan deleted.')})
+  busy(async()=>{await forgetDevice();await exchange(account,'DELETE');switchPlan(guest,null);toast('Cloud plan deleted.')})
 }
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=true}})
 window.addEventListener('online',flush)

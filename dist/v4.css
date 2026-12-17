@@ -1,0 +1,76 @@
+#theme{padding:11px}
+.provider{justify-content:space-between;border:1px solid var(--line);padding:14px;border-radius:12px;margin:8px 0;color:var(--p)}
+#providers{line-height:1.55}
+aside{overscroll-behavior:contain}
+nav a{padding-block:11px}
+nav a:last-child{color:var(--p)}
+footer{padding-block:18px}
+.activityCard{margin-top:18px}
+.activityCard h3,.proposal h3{margin-top:16px}
+.activityCard p,.coach p,.proposal p{font-size:15px;margin-top:10px}
+.activityCard form,.coach form{max-width:650px}
+.activityCard input,.coach input{width:100%}
+.figures{display:grid;grid-template-columns:repeat(3,1fr);margin-block:22px;gap:12px}
+.figures div,.context{padding:15px 18px;background:#f6f4ff;border-radius:14px;color:#5b459a;font-size:14px}
+.figures strong{display:block;color:#472599;font-size:26px}
+.mapTitle,.legend{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.heat{display:grid;grid-template-columns:repeat(26,minmax(0,1fr));grid-template-rows:repeat(7,1fr);grid-auto-flow:column;gap:4px;margin:12px 0}
+.heat i,.legend i{background:var(--line);border-radius:3px;height:clamp(9px,1.3vw,18px)}
+.heat i:hover{outline:2px solid var(--p)}
+.legend{justify-content:flex-end;font-size:12px;margin-bottom:12px}
+.legend i{width:11px;height:11px}
+:is(.legend,.heat) [data-level="1"]{background:#cfbcff}
+:is(.legend,.heat) [data-level="2"]{background:#a287fb}
+:is(.legend,.heat) [data-level="3"]{background:#8051e8}
+:is(.legend,.heat) [data-level="4"]{background:#5423b7}
+.coach .consent{display:flex;align-items:center;gap:9px}
+.coach .consent input{width:18px;min-width:18px;height:18px}
+.proposal,.tasks,.coach,.activityCard,.cloud{overflow-wrap:anywhere}
+.coach p:last-child{margin-bottom:0}
+.proposal button:disabled{color:var(--muted);cursor:default}
+:focus-visible{outline:3px solid #9d7ff9;outline-offset:2px}
+[data-theme=dark]{color-scheme:dark}
+[data-theme=dark] body{background:#100f1d;color:#f5f2ff;--muted:#bab6d0;--p:#b59aff;--line:#38354e;--panel:#1d1b30;--soft:#30274c}
+[data-theme=dark] :is(aside,header,.card,details,.item,dialog,.ring div,.routine div,.tiles a,.wizard .actions){background:var(--panel);border-color:var(--line)}
+[data-theme=dark] :is(button,input:not([type=checkbox]),select,.wizard .pick,.answer,.scores span){color:inherit;border-color:#48415e;background-color:#25223a}
+[data-theme=dark] :is(.primary,.scores input:checked+span){background:#7650ec;color:white}
+[data-theme=dark] :is(nav a,p,.tiles a,.item a,.answer,.metric,.metric b,.provider){color:#d3cde9}
+[data-theme=dark] :is(.answer b,.figures strong,.tiles b,.routine b,.item a,.quiet,.hero button,#feedback){color:#cbb8ff}
+[data-theme=dark] :is(.track,.badge){background:#37334d;color:#e3daf9}
+[data-theme=dark] :is(nav a.active,.context,.figures div,.nextStep,#syncButton,.forecast,.wizard .pick:has(:checked),button:hover,a:hover,.badge.now){color:#ddd0ff;background:#3b2d62;border-color:#7960b7}
+[data-theme=dark] .badge.done{background:#163f39;color:#a4ebda}
+[data-theme=dark] .danger,[data-theme=dark] #cloudError{color:#ffadbb}
+[data-theme=dark] select{background-image:none;appearance:auto;padding-right:12px}
+[data-theme=dark] .ring{background:conic-gradient(var(--p) var(--angle),var(--line) 0)}
+[data-theme=dark] .task{border-color:var(--line)}
+[data-theme=dark] .task:hover{background:#27243e}
+@media(max-width:720px){
+  header{position:sticky;top:0;z-index:2}
+  header button,#theme{min-height:42px;padding:9px}
+  aside{width:min(280px,85vw)!important}
+  nav a{min-height:44px}
+  .activityCard,.coach,.proposal{padding:16px}
+  .figures{gap:6px}
+  .figures div{padding:10px 8px;font-size:12px}
+  .figures strong{font-size:22px}
+  .heat{gap:2px}
+  .heat i{height:10px;border-radius:2px}
+  .bar>*{flex:1 1 42%;width:100%}
+  .bar #query{flex-basis:100%}
+  .item .expand{min-width:min(130px,100%)}
+  input:not([type=checkbox]),select{font-size:16px}
+  .hero h1{font-size:clamp(24px,6.8vw,32px);max-width:87%}
+  .nextStep{font-size:13px}
+  .nextStep svg:last-child{margin-left:auto}
+  .task{flex-wrap:wrap}
+  #toast:not(:empty){width:max-content;max-width:92%;overflow-wrap:anywhere}
+}
+@media(max-width:390px){
+  header{gap:3px;padding:0 2%}
+  header button,#theme,#syncButton{padding:7px;font-size:12px}
+  header .expand{display:none}
+  header{justify-content:space-between}
+  .section h2{font-size:17px}
+  .section .quiet{padding:4px}
+  .figures div{overflow-wrap:anywhere}
+}
