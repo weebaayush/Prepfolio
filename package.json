@@ -1,0 +1,12 @@
+{
+  "name":"prepfolio",
+  "version":"3.0.0",
+  "private":true,
+  "scripts":{
+    "test":"node test.cjs && node --disable-warning=ExperimentalWarning sync.test.mjs",
+    "deploy":"wrangler d1 migrations apply DB --remote && wrangler deploy",
+    "dev":"node local.mjs",
+    "dev:worker":"wrangler d1 migrations apply DB --local && wrangler dev"
+  },
+  "devDependencies":{"wrangler":"^4.50.0"}
+}

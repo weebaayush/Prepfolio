@@ -1,0 +1,5 @@
+CREATE TABLE plans (
+  account TEXT PRIMARY KEY,
+  revision INTEGER NOT NULL DEFAULT 1,
+  payload TEXT NOT NULL CHECK(length(payload) BETWEEN 40 AND 262144)
+);

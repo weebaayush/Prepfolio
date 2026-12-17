@@ -32,3 +32,17 @@ dialog:has(.wizard){width:min(510px,95vw);max-height:90dvh;padding:0}
 .routine div{background:white;border:1px solid var(--line);border-radius:14px;padding:14px;font-size:14px;overflow-wrap:anywhere}
 .routine b{display:block;color:#6131c9;margin:5px 0}
 @media(max-width:540px){.wizard{padding:15px}.wizard h2{font-size:21px}.wizard .pick{padding:9px}.routine{grid-template-columns:1fr 1fr}}
+.cloud button,.cloud input:not([type=checkbox]){width:100%;margin:5px 0}
+.cloud .consent{display:flex;gap:10px;align-items:flex-start;line-height:1.55}
+.cloud .consent input{flex:none;margin-top:4px;accent-color:var(--p)}
+.cloud p,.cloud small{line-height:1.55;overflow-wrap:anywhere}
+.cloud #secret{font-family:monospace}
+.danger,#cloudError{color:#a22645}
+#syncButton{color:#5633ba;background:#f5f2ff;border-color:#ddd3ff}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tiles a{background:white;align-items:start;flex-direction:column;overflow-wrap:anywhere;color:#625e75;border:1px solid var(--line);padding:20px;border-radius:17px}
+.tiles a:hover{border-color:var(--p)}
+.tiles b{color:#392288;font-size:20px}
+.nextStep{color:#5432be;background:#eee9ff;padding:14px;margin-top:14px;border-radius:13px;overflow-wrap:anywhere}
+@media(max-width:720px){.tiles{grid-template-columns:1fr}.tiles a{gap:5px;padding:14px}#syncButton{font-size:12px;gap:4px}header #where{display:none}}
+@media(max-width:380px){#syncButton svg{display:none}header{gap:4px}}

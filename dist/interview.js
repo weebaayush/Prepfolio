@@ -2,7 +2,7 @@
 const days = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday']
 const draftKey = 'prepfolio.interview.v2'
 const questions = [
-  ['name','What should we call you?', 'text','Optional. Your answers stay in this browser and appear in your export.'],
+  ['name','What should we call you?', 'text','Optional. Answers appear in your workbook. When signed in, your confirmed plan syncs.'],
   ['stage','Where are you in your career?', ['Early college','Pre-final year','Final year','Graduate','Working professional']],
   ['goal','What do you want to land first?', ['Internship','Full-time job','Freelance client']],
   ['role','Which role are you preparing for?',Object.keys(profiles)],
@@ -96,9 +96,11 @@ function seed() {
 }
 let draft
 function readDraft(){
+  if(account)return account.draft||null
   try{return JSON.parse(localStorage.getItem(draftKey))}catch{return null}
 }
 function stash(){
+  if(account){account.draft=draft;return true}
   try{localStorage.setItem(draftKey,JSON.stringify(draft));return true}catch{return false}
 }
 function interview(){
@@ -173,7 +175,7 @@ function drawStep(){
       else if(['count','rating','hours'].includes(type)&&val!=='') a[key]=Number(val)
       else a[key]=val
     }
-    $('#saved').textContent=stash()?'Draft saved on this device':'Draft storage unavailable'
+    $('#saved').textContent=stash()?(account?'Draft kept until sign-out':'Draft saved on this device'):'Draft storage unavailable'
     $('#feedback').textContent=type==='days'?capacity(a)+' hours per week':''
   }
   f.oninput=update
@@ -192,7 +194,7 @@ function drawStep(){
       if(invalid!==-1)return editAnswer(invalid)
       Object.assign(state,{name:a.name.trim(),role:a.role,level:a.level,start:a.start,weeks:duration(a),hours:capacity(a),answers:a,configured:true})
       save()
-      if(!warning)try{localStorage.removeItem(draftKey)}catch{}
+      if(!warning)try{if(account)delete account.draft;else localStorage.removeItem(draftKey)}catch{}
       phase=current()
       d.close()
       go('Roadmap')
@@ -214,14 +216,14 @@ function drawStep(){
     jump(draft.editing?n:i+1)
   }
   lucide.createIcons()
-  $('#saved').textContent=stash()?'Draft saved on this device':'Draft storage unavailable'
+  $('#saved').textContent=stash()?(account?'Draft kept until sign-out':'Draft saved on this device'):'Draft storage unavailable'
   if(type==='days')$('#feedback').textContent=capacity(a)+' hours per week'
   d.scrollTop=0
   $('#question').focus({preventScroll:true})
 }
 function discardDraft(){
   if(!confirm('Discard these answers? Your current plan will stay unchanged.'))return
-  try{localStorage.removeItem(draftKey)}catch{}
+  try{if(account)delete account.draft;else localStorage.removeItem(draftKey)}catch{}
   $('dialog').close()
   render()
 }
