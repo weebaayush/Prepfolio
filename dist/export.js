@@ -17,6 +17,11 @@ async function downloadBook(b){
  for(let k of ['projects','apps']){let a=k==='apps';sheet(a?'Applications':'Projects',a?['Company','Role','Stage','Follow up','Notes']:['Project','Goal','Stage','Due','Notes'],[32,45,21,17,48],state[k].map(x=>[x.t,x.d,x.stage,x.date,x.notes]).concat(Array.from({length:10},()=>['','','','',''])),['C',a?jobstates:pstates])}
  sheet('Resources',['Resource','Study or apply'],[32,77],links.map(([n,u])=>[n,url(u,u)]))
  let dash=sheet('Overview',['Prepfolio','Preparation workbook'],[30,69],[['Name',state.name||'Guest'],['Goal',state.role],['Starting level',state.level],['Start',state.start],['Finish',plus(state.weeks*7-1)],['Weekly target',state.hours],['Tasks complete',f('COUNTIF(Roadmap!E2:E'+(m.total+1)+',"Done")')],['Roadmap progress',f('B8/COUNTA(Roadmap!C2:C'+(m.total+1)+')')],['Practice solves',f('COUNTIF(Problems!F2:F451,"Solved")')],['Hours logged',f('SUM(Weekly!F2:F'+(state.weeks+1)+')')],['Projects complete',f('COUNTIF(Projects!C2:C1001,"Complete")')],['Roles tracked',f('COUNTA(Applications!A2:A1001)')],['How to update','Use status dropdowns and log hours in Weekly. Edits in Excel stay in this copy.']]);dash.getCell('B9').numFmt='0%';wb.views=[{activeTab:6,firstSheet:0,x:0,y:0,width:18000,height:12000}]
+ if(state.answers){
+   const answers=state.answers
+   sheet('Profile',['Question','Your answer'],[62,55],questions.map(([k,label])=>[label,answerLabel(answers[k])]).concat([['Starting pattern',pattern(answers)],['New problems planned',target(answers)]]))
+   sheet('Routine',['Day','Hours','Focus','Activity'],[20,14,21,70],schedule(answers))
+ }
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([await wb.xlsx.writeBuffer()],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));a.download='Prepfolio-'+state.role.replaceAll(' ','-').replace('/','')+'.xlsx';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);toast('Workbook generated')
  }catch(e){console.error(e);toast('Could not create the workbook. Reload and try again.')}finally{b.disabled=false}
 }
